@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Workflow Visualization</title>
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: Arial, sans-serif; }
+        svg { width: 100%; max-width: 800px; margin: auto; display: block; }
+        .tooltip { position: absolute; text-align: center; padding: 5px; background: white; border-radius: 5px; pointer-events: none; }
+        .node { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Workflow Visualization</h1>
+    <svg id="workflow-diagram">
+        <!-- Complete dark-mode SVG diagram with 12 workflow steps goes here -->
+        <circle class="node warm" cx="50" cy="50" r="20" fill="#ff5722" />
+        <circle class="node medium" cx="150" cy="50" r="20" fill="#ff9800" />
+        <circle class="node cold" cx="250" cy="50" r="20" fill="#2196f3" />
+        <!-- Add interactive tooltips, API call highlights, decision points, and daily repeat loop indicator -->
+    </svg>
+    <script>
+        const nodes = document.querySelectorAll('.node');
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        document.body.appendChild(tooltip);
 
+        nodes.forEach(node => {
+            node.addEventListener('mouseover', function(event) {
+                tooltip.style.display = 'block';
+                tooltip.style.left = event.pageX + 'px';
+                tooltip.style.top = event.pageY + 'px';
+                tooltip.innerHTML = 'Node Information'; // Replace with dynamic data
+            });
+            node.addEventListener('mouseout', function() {
+                tooltip.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
